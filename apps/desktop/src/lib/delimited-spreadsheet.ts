@@ -22,6 +22,7 @@ export function parseDelimitedSpreadsheet(data: string | Uint8Array, delimiter: 
     delimiter,
     record_delimiter: ["\r\n", "\n", "\r"],
     relax_column_count: true,
+    relax_quotes: true,
     to: spreadsheetRowLimit + 1,
     on_record: (row: string[]) => row.slice(0, spreadsheetColumnLimit + 1),
   });

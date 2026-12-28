@@ -19,6 +19,16 @@ describe("delimited spreadsheet preview", () => {
     expect(parseDelimitedSpreadsheet("", ",").rows).toEqual([]);
   });
 
+  it("keeps a quote mark inside an unquoted cell as text", () => {
+    expect(parseDelimitedSpreadsheet('item\tsize\nmonitor\t27" wide\n', "\t").rows).toEqual([
+      ["item", "size"],
+      ["monitor", '27" wide'],
+    ]);
+    expect(parseDelimitedSpreadsheet('5" pipe,"a ""b"", c"\n', ",").rows).toEqual([
+      ['5" pipe', 'a "b", c'],
+    ]);
+  });
+
   it("decodes GB18030 and BOM-marked UTF-16 exports", () => {
     const gb18030 = Uint8Array.of(0xd6, 0xd0, 0xce, 0xc4, 0x2c, 0x31);
     const utf16 = Uint8Array.of(0xff, 0xfe, 0x2d, 0x4e, 0x09, 0x00, 0x31, 0x00);
